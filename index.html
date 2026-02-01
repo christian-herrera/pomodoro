@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timer Pomodoro</title>
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <link rel="icon" href="/assets/icons/pomodoro.png" />
+</head>
+
+<body>
+    <div class="container">
+        <h1>Timer Pomodoro</h1>
+
+        <div class="controls">
+            <button class="btn-mode active" onclick="setMode(25)">25</button>
+            <button class="btn-mode" onclick="setMode(5)">5</button>
+            <button class="btn-mode" onclick="setMode(15)">15</button>
+        </div>
+
+        <div class="custom-time">
+            <input type="number" id="customInput" placeholder="#" min="1" max="99" />
+            <button class="btn-mode" style="padding: 12px 20px" onclick="setCustom()">SET</button>
+        </div>
+
+        <div class="timer-display" id="display">25:00</div>
+
+        <button class="btn-action btn-start" id="mainBtn" onclick="toggleTimer()">INICIAR FOCUS</button>
+        <button class="btn-reset" onclick="resetTimer()" style="display: none" id="resetBtn">Reiniciar sesión</button>
+    </div>
+
+    <script src="/assets/js/script.js"></script>
+</body>
+
+</html>

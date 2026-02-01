@@ -1,0 +1,213 @@
+/* --- PALETA MODERN DARK --- */
+:root {
+    /* Colores de Acento Vibrantes */
+    --primary-coral: #FF6B6B;
+    /* Color principal (activo, pausa) */
+    --secondary-cyan: #4ECDC4;
+    /* Color de acci\Uffffffffiniciar) */
+    --accent-amber: #FCA311;
+    /* Alternativo para pausa */
+
+    /* Superficies y Fondos */
+    --bg-main: #0F111A;
+    /* Fondo ultra oscuro, casi negro azulado */
+    --bg-surface: #1A1D29;
+    /* Color de la tarjeta principal */
+    --bg-input: #242836;
+    /* Color para elementos secundarios */
+
+    /* Texto */
+    --text-primary: #EAECEF;
+    /* Blanco hueso brillante */
+    --text-secondary: #8D95A3;
+    /* Gris azulado apagado */
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    /* Degradado radial sutil para dar profundidad */
+    background: radial-gradient(circle at center, #1a1d2e 0%, var(--bg-main) 100%);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    background: var(--bg-surface);
+    padding: 2.5rem;
+    border-radius: 24px;
+    /* Sombras en capas para un efecto 3D moderno y suave */
+    box-shadow:
+        0 10px 30px -10px rgba(0, 0, 0, 0.5),
+        0 30px 60px -20px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    /* Luz sutil en el borde superior */
+    text-align: center;
+    width: 100%;
+    max-width: 380px;
+    max-height: 95dvh;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+h1 {
+    margin: 0 0 25px 0;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    opacity: 0.9;
+}
+
+.timer-display {
+    font-size: 5.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    margin: 15px 0 25px 0;
+    line-height: 1;
+    /* Sombra de texto sutil para que "salte" */
+    text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.custom-time {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    justify-content: center;
+    align-items: stretch;
+}
+
+button {
+    border: none;
+    padding: 12px;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+/* Botones de selecci\Uffffffffe tiempo (Pill shapes) */
+.btn-mode {
+    background-color: var(--bg-input);
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+}
+
+.btn-mode:hover {
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+}
+
+.btn-mode.active {
+    background-color: var(--primary-coral);
+    color: white;
+    /* Brillo suave del color activo */
+    box-shadow: 0 5px 15px -5px rgba(255, 107, 107, 0.6);
+}
+
+/* Botones principales de acción */
+.btn-action {
+    width: 100%;
+    padding: 16px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    /* Completamente redondeados */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--bg-main);
+    font-weight: 800;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-start {
+    /* Degradado sutil en el bot\Uffffffffara darle volumen */
+    background: linear-gradient(135deg, var(--secondary-cyan), #3dbcb3);
+    box-shadow: 0 8px 20px -5px rgba(78, 205, 196, 0.5);
+}
+
+.btn-start:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 12px 25px -5px rgba(78, 205, 196, 0.6);
+}
+
+.btn-reset {
+    background-color: transparent;
+    color: var(--text-secondary);
+    margin-top: 15px;
+    font-size: 0.9rem;
+    padding: 10px;
+    letter-spacing: 1px;
+}
+
+.btn-reset:hover {
+    color: var(--primary-coral);
+}
+
+
+/* Input num\Uffffffffco moderno */
+input[type="number"] {
+    padding: 12px;
+    background-color: var(--bg-input);
+    border: 2px solid transparent;
+    color: var(--text-primary);
+    border-radius: 14px;
+    width: 70px;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    /* Eliminar flechas del input number en webkit */
+    -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--secondary-cyan);
+    background-color: rgba(78, 205, 196, 0.05);
+}
+
+::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+    font-weight: 400;
+}
+
+/* Ajustes Responsive */
+@media (max-width: 480px) {
+    .timer-display {
+        font-size: 4.5rem;
+    }
+
+    .container {
+        padding: 1.8rem;
+    }
+
+    .controls {
+        gap: 8px;
+    }
+}
